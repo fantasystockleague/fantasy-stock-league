@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+<meta name="description" content="TickerDraft is a fantasy stock competition and financial education platform. Draft stocks, build your strategy, compete in leagues, and develop your market knowledge.">
+<title>TickerDraft | Draft. Compete. Learn.</title>
+
+<style>
+:root {
+  --background: #0b1120;
+  --panel: #141e30;
+  --border: #26364c;
+  --teal: #5eead4;
+  --white: #f8fafc;
+  --muted: #b0bfd1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--white);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 5px;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: #0b1120;
+}
+
+.navigation {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--white);
+}
+
+.brand span {
+  color: var(--teal);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero {
+  padding: 110px 0 100px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at top,
+    #153c45 0%,
+    #0b1120 65%
+  );
+}
+
+.eyebrow {
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin: 24px 0;
+}
+
+h1 span {
+  color: var(--teal);
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 0 auto 32px;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 10px;
+  background: var(--teal);
+  color: #082320;
+  font-weight: 800;
+}
+
+.button:hover {
+  background: #99f6e4;
+  text-decoration: none;
+}
+
+.status {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.25;
+  margin: 12px 0;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 680px;
+  margin: auto;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.feature-number {
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.feature h3 {
+  font-size: 21px;
+  margin: 14px 0 8px;
+}
+
+.feature p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.pro {
+  background: linear-gradient(
+    135deg,
+    #142c38,
+    #141e30
+  );
+  border: 1px solid #315c61;
+  border-radius: 22px;
+  padding: 45px;
+}
+
+.pro p {
+  color: var(--muted);
+  max-width: 760px;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.plan {
+  background: rgba(11, 17, 32, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.plan h3 {
+  margin-top: 0;
+}
+
+.plan ul {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 24px;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.contact-link {
+  padding: 16px 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.disclaimer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .navigation {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  section {
+    padding: 50px 0;
+  }
+
+  .features,
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .pro {
+    padding: 25px;
+  }
+
+  .footer-content {
+    justify-content: center;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navigation">
+    <a class="brand" href="./">
+      Ticker<span>Draft</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#pro">Pro</a>
+      <a href="#support">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="eyebrow">
+        Fantasy Stocks. Real Learning.
+      </div>
+
+      <h1>
+        Draft. Compete.<br>
+        <span>Learn.</span>
+      </h1>
+
+      <p>
+        Experience the excitement of fantasy competition
+        through the world of stocks. Build your roster,
+        develop your strategy, and strengthen your
+        financial knowledge without risking real money.
+      </p>
+
+      <a class="button" href="#features">
+        Explore TickerDraft
+      </a>
+
+      <div class="status">
+        iOS app — currently preparing for App Store release.
+      </div>
+
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">The experience</div>
+
+        <h2>Think strategically. Play competitively.</h2>
+
+        <p>
+          TickerDraft brings fantasy sports-style
+          competition and financial education together
+          in one experience.
+        </p>
+      </div>
+
+      <div class="features">
+
+        <article class="feature">
+          <div class="feature-number">01</div>
+          <h3>Build Your Roster</h3>
+          <p>
+            Explore publicly traded companies and build
+            a fantasy roster across different market sectors.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-number">02</div>
+          <h3>Fantasy Leagues</h3>
+          <p>
+            Develop your competitive strategy through
+            fantasy leagues, roster management,
+            matchups and season-based competition.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-number">03</div>
+          <h3>Alpha Advisor</h3>
+          <p>
+            Explore AI-powered educational insights
+            designed to help you understand market
+            concepts and fantasy roster strategy.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-number">04</div>
+          <h3>Market Intelligence</h3>
+          <p>
+            Explore financial developments, company
+            disclosures and educational market information.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-number">05</div>
+          <h3>Alpha Points</h3>
+          <p>
+            Work toward in-game achievements and
+            recognition through participation and
+            competitive accomplishments.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-number">06</div>
+          <h3>Learn Without Trading</h3>
+          <p>
+            Practice financial concepts in a simulated
+            environment without buying or selling
+            actual securities.
+          </p>
+        </article>
+
+      </div>
+
+      <p class="notice">
+        Features described reflect the planned TickerDraft
+        experience. Availability may vary by release.
+      </p>
+
+    </div>
+  </section>
+
+  <section id="pro">
+    <div class="container">
+
+      <div class="pro">
+
+        <div class="eyebrow">Your experience, your choice</div>
+
+        <h2>TickerDraft Pro</h2>
+
+        <p>
+          Explore TickerDraft with the Free experience
+          or upgrade to Pro for an ad-free experience
+          and expanded access to Alpha Advisor.
+        </p>
+
+        <div class="plans">
+
+          <article class="plan">
+            <h3>TickerDraft Free</h3>
+            <ul>
+              <li>Core fantasy stock experience</li>
+              <li>Financial education features</li>
+              <li>Up to 3 Alpha Advisor questions daily</li>
+              <li>Advertising-supported access</li>
+            </ul>
+          </article>
+
+          <article class="plan">
+            <div class="eyebrow">Pro membership</div>
+            <h3>TickerDraft Pro</h3>
+            <ul>
+              <li>Ad-free experience</li>
+              <li>Up to 25 Alpha Advisor questions daily</li>
+              <li>Monthly subscription</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <p class="notice">
+          Subscription availability, pricing and billing
+          details will be displayed through Apple's
+          purchase interface when available. Subscriptions
+          are managed through your Apple Account.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="support" class="contact">
+    <div class="container">
+
+      <div class="eyebrow">We're here to help</div>
+
+      <h2>Contact TickerDraft</h2>
+
+      <p>
+        Have a question about the app, your account,
+        subscriptions or your privacy?
+      </p>
+
+      <div class="contact-links">
+
+        <div class="contact-link">
+          <strong>Customer Support</strong><br>
+          <a href="mailto:support@tickerdraft.net">
+            support@tickerdraft.net
+          </a>
+        </div>
+
+        <div class="contact-link">
+          <strong>Privacy &amp; Account Requests</strong><br>
+          <a href="mailto:privacy@tickerdraft.net">
+            privacy@tickerdraft.net
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <div class="container">
+
+      <strong>Important information</strong>
+
+      <p>
+        TickerDraft is a fantasy competition,
+        entertainment and financial education platform.
+        It is not a brokerage, investment adviser,
+        financial institution or real-money trading
+        service.
+      </p>
+
+      <p>
+        TickerDraft does not execute securities trades,
+        hold investment funds or provide personalized
+        investment advice. Simulated performance does
+        not guarantee future investment results.
+        AI-generated information may be incomplete
+        or inaccurate and should not be relied upon
+        for investment decisions.
+      </p>
+
+      <p>
+        Alpha Points are in-game points, have no cash
+        value and cannot be purchased, redeemed for cash
+        or used to place real-money wagers.
+      </p>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+
+    <div>
+      &copy; 2026 TickerDraft. All rights reserved.
+    </div>
+
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:support@tickerdraft.net">Support</a>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
