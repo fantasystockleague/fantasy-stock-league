@@ -1,0 +1,36 @@
+
+name: Supabase Activity Check
+
+on:
+  schedule:
+    - cron: '0 12 * * 2,5'
+  workflow_dispatch:
+
+jobs:
+  check-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check FSL Supabase connection
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "Supabase URL is missing."
+            exit 1
+          fi
+
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Supabase API key is missing."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "${SUPABASE_URL%/}/auth/v1/health"
+
+          echo ""
+          echo "Supabase Auth service is reachable."
+
